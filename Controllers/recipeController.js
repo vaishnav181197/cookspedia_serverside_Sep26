@@ -11,3 +11,9 @@ exports.allRecipes=async(req,res)=>{
     const allRecipeList=await recipes.find()
     res.status(200).json(allRecipeList)
 }
+
+exports.getRecipeDetails=async(req,res)=>{
+    const {rid}=req.params
+    const recipeDetails=await recipes.findById(rid)
+    res.status(200).json(recipeDetails)
+}
